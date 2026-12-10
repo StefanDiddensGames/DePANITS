@@ -1,0 +1,283 @@
+% !TeX program = lualatex
+% EnPANITS -- English localization of DePANITS-rules-de.tex, v0.917b.
+% Translation date: 10 December 2026.
+% Compile with LuaLaTeX or XeLaTeX (also compatible with Tectonic).
+% The supplied board-and-cards.pdf is the original, untranslated appendix.
+% Replace it with board-and-cards-en.pdf when an English appendix is available.
+% AUTHOR QUERY: The timing and duration of Kitchenette visits are not specified.
+% AUTHOR QUERY: The original does not explicitly state which group scores the
+% Kitchenette victory point, or how its total compares with Kitchenette Velocity.
+% AUTHOR QUERY: The value of ? in the initial setup Sprint without a Whale card
+% is implicit; no additional rule has been introduced in this translation.
+% IMPORTANT: The successful-Sprint condition in the UTF-8 source is U+2264
+% (less than or equal to), not equality. It is rendered as \leq below.
+
+\RequirePackage{fix-cm}
+\documentclass[10pt,a4paper]{article}
+\usepackage{iftex}
+\ifLuaTeX\pdfvariable minorversion=7\fi
+\usepackage{pdfpages}
+\usepackage{fontspec}
+\usepackage[provide=*,english]{babel}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[left=15mm,right=15mm,top=22mm,bottom=18mm,headheight=13pt,headsep=5mm,footskip=10mm]{geometry}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\IfFontExistsTF{DejaVu Sans}{\setsansfont[AutoFakeSlant=0.2]{DejaVu Sans}}{\setsansfont{TeX Gyre Heros}}
+\IfFontExistsTF{DejaVu Serif}{\setmainfont{DejaVu Serif}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}}{\setmonofont{TeX Gyre Cursor}}
+\IfFontExistsTF{Comfortaa}{%
+  \newfontfamily\headingfont{Comfortaa}%
+}{%
+  \IfFontExistsTF{DejaVu Sans}{%
+    \newfontfamily\headingfont[AutoFakeSlant=0.2]{DejaVu Sans}%
+  }{\newfontfamily\headingfont{TeX Gyre Heros}}%
+}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{structuregray}{gray}{0.3}
+\newcommand{\rulesdate}{27 September 2026}
+\newcommand{\rulesversion}{v0.917b}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\color{structuregray}\footnotesize\ttfamily EnPANITS -- Rules -- \rulesdate{} -- \rulesversion}
+\fancyfoot[C]{\color{structuregray}\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.72em plus 0.12em minus 0.08em}
+\AtBeginDocument{\fontsize{10.5}{12.6}\selectfont}
+\linespread{1.04}
+\titleformat{\section}
+  {\color{structuregray}\normalfont\headingfont\bfseries\addfontfeatures{FakeBold=2.0}\fontsize{16}{18}\selectfont}
+  {}{0pt}{}
+\titlespacing*{\section}{0pt}{1.05em plus 0.2em minus 0.1em}{0.45em}
+\setlist[itemize]{leftmargin=2.2em,label=\textbullet,itemsep=0.18em,topsep=0.15em,parsep=0pt,partopsep=0pt}
+\newcommand{\rulequote}[1]{\begin{center}\itshape #1\end{center}}
+\newcommand{\qa}[2]{\textbf{#1}\par #2}
+
+\begin{document}
+\begin{center}
+  {\color{structuregray}\headingfont\bfseries\addfontfeatures{FakeBold=4.0}\fontsize{27}{30}\selectfont EnPANITS\par}
+  \vspace{0.35em}
+  {\large Game rules by Stefan Diddens\par}
+\end{center}
+
+A Scrum-themed game for 4 to 12 players, played with Planning Poker cards.
+
+You do not need to know anything about Scrum to play. On the other hand, the author believes every Scrum team should schedule regular sessions of this game.
+
+\section{The Idea}
+
+You take on different roles: developers (Good Devs and Bad Devs), the Product Owner (PO for short), and the Scrum Master.
+
+The PO and the Good Devs want successful Sprints. The Bad Devs want exactly the opposite: failed Sprints. The Scrum Master---if your team has one---wants a well-rested team. We will get to what that means later.
+
+The Good Devs and the PO form one group; the Bad Devs form the other. The Scrum Master has an independent win condition.
+
+This is a hidden-traitor game. Yes, like Werewolf. And, as usual with these games, communication is what makes it work. So the golden rule always applies:
+
+\rulequote{You may say, claim, suspect, or promise anything you like.}
+
+And that includes deliberate slips of the tongue. Also known as lies. Some lies would be easy to expose by revealing cards. You might also be tempted to show a card to back up your own claims. Which brings us to the second rule.
+
+\section{The Red Rule}
+
+\rulequote{No one may reveal their cards to prove their claims.}
+
+Obviously, that would rather spoil the point of the game.
+
+\section{Components}
+
+You already have:
+\begin{itemize}
+  \item This rulebook.
+  \item Role cards to cut out, included in the appendix.
+  \item A game board, also included in the appendix.
+  \item Optional: the Agile Manifesto, to make it look like you are working.
+\end{itemize}
+
+You will also need:
+\begin{itemize}
+  \item A Planning Poker deck with enough sets for everyone playing.\\
+  Each set should contain these ten card types: 1, 2, 3, 5, 8, 13, 20, 40, 100, and ?, plus a Coffee Break card. If your deck includes a 0 card, remove it. The 100 may show a symbol instead. Unless your deck is exceptionally strange, you can probably make it work.
+  \item If your deck has no Coffee Break card, use any other token instead. These rules assume it is a card, but it really does not matter. You can even use coffee cups.
+  \item Optional: ordinary playing cards. If you cannot or do not want to cut out the role cards, use a king for the PO, a queen for the Scrum Master, and red and black number cards for the Good Devs and Bad Devs.
+\end{itemize}
+
+\textbf{Two card names to remember:} We call the 100 card the \textbf{Whale card}---even if your deck shows a number, an infinity symbol, or something else entirely. We call the question mark card the \textbf{``I dunno'' card}. Same cards, more honest names.
+
+\section{Setup}
+
+Use the following role cards for your player count:
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{4.4pt}
+\begin{tabular}{|>{\bfseries}l|*{9}{c|}}
+  \hline
+  Players & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\
+  \hline
+  Bad Dev & 2 & 2 & 3 & 3 & 3 & 3 & 4 & 4 & 5 \\
+  \hline
+  Good Dev & 1 & 2 & 2 & 3 & 3 & 4 & 4 & 5 & 5 \\
+  \hline
+  PO & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+  \hline
+  Scrum Master & 0 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 1 \\
+  \hline
+\end{tabular}
+\end{center}
+
+Deal each player one random role card face down. Everyone looks at their own role. Only the PO reveals their role card; the developers and the Scrum Master keep their roles secret.
+
+As an exception to the Red Rule, the Scrum Master may reveal their role card at any time.
+
+Give each player a set of Planning Poker cards: one of each of the ten card types with values 1, 2, 3, 5, 8, 13, 20, 40, 100 (Whale), and ? (``I dunno''), plus a Coffee Break card. Everyone places their Coffee Break card face up in front of them.
+
+The Whale card has a special role, which we will explain in more detail later. Remember that it may show 100, an infinity symbol, or a whale, depending on your deck.
+
+Shuffle your ten cards and deal yourself five cards face down. From the remaining five, choose any one card and add it face down to those five. Rule of thumb: Good Devs want low cards; Bad Devs want high cards or the ``I dunno'' card. The Whale card can actually be interesting for either group.
+
+Shuffle the remaining four cards again and place one random card face down in the Sprint area on the game board. Set your last three cards aside face down. You may need them again.
+
+First, we will ``practise'' the Sprint procedure. The cards in the Sprint---one per player---represent your work. Since some Planning Poker cards have distinguishable backs, or because ritualised processes are important, the PO or Scrum Master now collects the cards from the Sprint. They shuffle them under the table, turn the whole stack face up while it is still out of sight, and then place the cards face up on the table without exposing any card backs.
+
+There may be Whale cards among them. These are a clear sign that a task has not been properly understood, so it needs Refinement. In that case, everyone adds another card face down to the Sprint, chosen from the three cards set aside earlier. The PO or Scrum Master shuffles and reveals these as before. Discard any Whale cards in this new set. Then take as many of the highest new cards as there were Whale cards in the original Sprint. Use them to replace those Whale cards. During Refinement, ``I dunno'' cards have a value of 0. After Refinement, there are no questions left. Obviously.
+
+Now add up the card values. This total sets the target value, called \textbf{Velocity}, for the first of the three Sprints to come. You might want to write it down, unless you enjoy adding the same numbers over and over again.
+
+You will not need the remaining two or three set-aside cards again this game. Keep them face down, though: revealing them could give away information about your roles.
+
+\clearpage
+\section{The Three Sprints}
+
+Now that you know how to conceal who played each card, reveal the cards, and work out the result, the actual work can begin.
+
+Play three Sprints in total. In each Sprint, every player who is not currently in the Kitchenette plays one card from their hand face down into the Sprint. The Scrum Master or PO collects the cards and performs the familiar shuffling procedure. Then reveal all the cards together.
+
+If the Sprint contains no Whale cards, add up all the card values. An ``I dunno'' card has the same value as the highest other number card in the Sprint. If the Sprint consists entirely of ``I dunno'' cards, you clearly have a fundamental communication problem. The Bad Devs immediately score 1 victory point, and the Velocity stays the same.
+
+Otherwise, compare the Sprint total with the current Velocity:
+\begin{itemize}
+  \item Sprint total $\leq$ Velocity: a successful Sprint. The Good Devs score 1 victory point.
+  \item Sprint total $>$ Velocity: a failed Sprint. The Bad Devs score 1 victory point.
+\end{itemize}
+
+Regardless of which group scored the victory point, the Sprint total then becomes the new Velocity.
+
+A spectacularly failed Sprint may earn the Bad Devs a victory point, but it also sets a correspondingly high Velocity for the next Sprint. Likewise, the Good Devs cannot be endlessly productive without making the next Sprint unnecessarily difficult for themselves.
+
+You could almost imagine a team gradually adapting to its own way of working.
+
+\section{Five-Sprint Variant}
+
+Play five Sprints instead of three. During setup, everyone keeps all ten Planning Poker cards in their hand. Skip dealing out cards and using the remaining cards to determine the initial Velocity. This sounds like more options, but over five Sprints you will need to play more strategically and coordinate better with your fellow Good Devs or Bad Devs. Without knowing exactly who they are, of course.
+
+The Velocity for the first Sprint is 10 times the player count plus the result of rolling two ten-sided dice (2d10). If you do not have those dice, or would rather start without randomness, use the Velocity from your last Sprint or 11 times the player count.
+
+\section{Refinement}
+
+If a Sprint contains at least one Whale card, you obviously have not sufficiently clarified what you are supposed to be doing. Time for Refinement. Leave all the cards from the original Sprint face up. This means you already know part of the eventual Sprint total.
+
+Every player participating in that Sprint now plays one additional card from their hand face down into the Refinement. Shuffle these cards using the familiar procedure, then reveal them.
+
+Discard Whale cards revealed during Refinement. An ``I dunno'' card has a value of 0 here. You know the drill by now. Replace the Whale cards in the Sprint with the highest new cards, then carry on adding up the card values.
+
+\qa{Could there be too few non-Whale cards in the second stack?}{Technically: yes. You would have to put some effort into it, trade a Whale card in the Kitchenette, and then play just the right cards. But yes, it can happen.}
+
+\clearpage
+\qa{So what do we do then?}{Exactly what you did before. If your Whale card shows 100, include the unreplaced card's value of 100 in the total. If it shows a whale or something, do not. Unless someone has developed a branch of mathematics that can adequately add whales to natural numbers. Oh, and congratulations: that situation cannot have been easy to arrange. I am impressed by your team. Wow! Anyway, moving on.}
+
+\section{The Kitchenette}
+
+Besides the Sprints, there is one other place: the Kitchenette.
+
+You each have a Coffee Break card. You can use it once to go to the Kitchenette.
+
+\textbf{Important: a special rule for the PO.}\\
+A good PO does not take breaks, so the PO cannot go to the Kitchenette. Instead, the PO can use their Coffee Break card to send another player to the Kitchenette. That player must take a break.
+
+The Kitchenette works much like a Sprint. Each team member in the Kitchenette plays a card face down, followed by some unnecessarily elaborate shuffling. Reveal the cards and perform a Refinement if necessary. And no, I cannot tell you what anyone could possibly have misunderstood about the task ``take a break''.
+
+The Kitchenette Velocity is 10 times (player count minus 3). With eight players, that makes 50. The victory point for the Kitchenette is only determined after the final Sprint.
+
+Cards played there therefore stay where they are for now. Add up their values later.
+
+You can also take a shared break in the Kitchenette. If two players are in the Kitchenette at the same time, they may agree to take a shared break. Each may choose one card from their hand and offer it to the other player face down. If either player does not agree to the trade, both must return the card they received. You may offer only one card per visit to the Kitchenette.
+
+Yes, it says ``offer''. You cannot show each other your entire hand one card at a time and reject the trade each time as if nothing happened. I see what you are doing.
+
+If the Scrum Master is playing, we recommend collecting used Coffee Break cards in the Kitchenette as well. Their job is to keep the team rested and motivated. They win independently of the other groups if and only if at least as many Coffee Break cards have been used as the player count minus 1. The PO does not take breaks, after all.
+
+\section{The Scrum Master}
+
+That pretty much covers it. With 8 or more players, someone gets this role. The role stays secret initially, since only the PO reveals their role during setup. The Scrum Master wins or loses independently of the other players: to win, at least as many Coffee Break cards must have been used as the player count minus 1.
+
+How is that supposed to work? No idea. I am not a Scrum Master. But I am sure a real Scrum Master can think of something to motivate their developers to take a break.
+
+\clearpage
+\section{The Product Owner}
+
+We really have said everything about this one already. But just to be safe:
+
+Reveal your role card. Other people take breaks. The PO can only use their Coffee Break card on another player, sending that player to the Kitchenette for a mandatory break.
+
+\section{Game End: Retrospective}
+
+You always hold a Retrospective. Depending on the current score, it might even decide who wins and who loses.
+
+Discuss your roles. Everyone will probably claim to have been a Good Dev. Each player should name one other person and explain why that person might be a Good Dev or a Bad Dev. Or whoever the Scrum Master is.
+
+Now check the score from the Sprints and the Kitchenette. If there is no tie, the group with more victory points wins. The Scrum Master can then reveal their role and check whether they count among the winners or the losers. If there is a tie, it all comes down to the PO's ability to read people.
+
+The PO tries to identify all the Bad Devs correctly. If their guess is right, the Good Devs and the PO win. Otherwise, the Bad Devs win. And, of course, the Scrum Master can now announce their own victory or defeat as well.
+
+\section{Support}
+
+\noindent
+\begin{minipage}[c]{0.60\textwidth}
+\setlength{\parskip}{0.65em}
+Did you enjoy the game? Would you like to play a Coffee Break card for me, the author, too?
+
+Support my work on Buy Me a Coffee. If the QR code is included, you will find it on the right.
+
+Thank you!
+
+Or use this link directly:\\
+\href{https://buymeacoffee.com/sdiddens.games}{\texttt{https://buymeacoffee.com/sdiddens.games}}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.33\textwidth}
+  \centering
+  \IfFileExists{bmac-qr-code.png}{%
+    \includegraphics[width=0.88\linewidth]{bmac-qr-code.png}%
+  }{%
+    \small\href{https://buymeacoffee.com/sdiddens.games}{Buy Me a Coffee}%
+  }
+\end{minipage}
+
+\section{Publication Details and Licence}
+
+EnPANITS (English version of DePANITS) \textcopyright{} 2026 Stefan Diddens\\
+ISNI: \href{https://mvb-online.de/marken-und-produkte/isni/isni-suchen/0000000530832788}{0000 0005 3083 2788}
+
+This work is licensed under the \emph{Creative Commons Attribution--ShareAlike 4.0 International} licence (CC BY-SA 4.0). You may share and adapt it under the terms of that licence. The full licence text is available at:\\
+\href{https://creativecommons.org/licenses/by-sa/4.0/}{\texttt{creativecommons.org/licenses/by-sa/4.0/}}
+
+\section{Thanks to My (Playtest) Team}
+
+I am grateful for every bit of feedback and every suggestion. Special thanks go to my lovely colleagues who tested DePANITS with me: Christin, Freddie, Jannes, Jasmin, Olli, Phil, Saskia, Tim, and Tobias. Thank you all!
+
+\clearpage
+
+\includepdf[pages=-]{board-and-cards-en.pdf}
+
+\end{document}
