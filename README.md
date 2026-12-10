@@ -1,78 +1,89 @@
 <p align="center">
-  <img src="EnPANITS_cover.png" alt="Cover for the English version" width="80%">
+  <img src="EnPANITS_cover.png" alt="EnPANITS — the English version of DePANITS" width="80%">
 </p>
 
-# DePANITS
+# DePANITS / EnPANITS
 
-Turn your Planning Poker cards into a 20–30 minute hidden-traitor social game. Perfect as a little ritual after your actual Planning Poker session — or just as a quick game over lunch.
+Turn your Planning Poker cards into a 20–30 minute hidden-traitor game for 4–12 players. Play after your actual Planning Poker session, over lunch, or whenever your team needs a different kind of Sprint.
 
+The game is available in **German as DePANITS** and **English as EnPANITS**. Both versions use the same rules, with localized terminology and printable components.
 
-## Overview
+## The game
 
-DePANITS is designed for 4–12 players. Playtests with 4 and 5 players have confirmed that the game works at smaller team sizes, while the social interaction and hidden-traitor dynamics become more pronounced as the number of players increases.
+The Good Devs and the Product Owner want successful Sprints. The Bad Devs want them to fail. If a Scrum Master is playing, they have their own goal: make sure the team takes enough breaks.
 
-The game can be played in two modes:
+Most roles are secret. Talk, bluff, make promises, and decide which cards to play. Yesterday's Sprint total becomes today's Velocity, so even a spectacular failure can make the next Sprint easier for the other group.
 
- - Standard short mode: 3 Sprints
- - Tactical mode: 5 Sprints
+You do not need to know Scrum to play. Knowing your colleagues might help. Or so you would hope.
 
-Depending on the number of players and the selected mode, a game typically takes around 20–30 minutes.
+| Players | Playing time | Recommended age |
+| --- | --- | --- |
+| 4–12 | 20–30 minutes | 14+ |
 
-While DePANITS is primarily aimed at an adult audience, the author's recommended minimum age is 14 years.
+Choose between two modes:
 
+- **Standard game:** 3 Sprints.
+- **Five-Sprint variant:** start with all ten cards in hand for more options and longer-term planning.
 
-## Components
+Playtests with 4 and 5 players have confirmed that the game works at smaller team sizes. With more players, the social interaction and hidden-traitor dynamics become more pronounced.
 
- - German rules PDF, including a printable game board and role cards
- - Optional cover artwork (german and english version)
+## Download and play
 
+You do not need to clone the repository. Download the rules PDF for your language and print the game board and role cards.
 
-## Download
+| Language | Title | Rules |
+| --- | --- | --- |
+| German / Deutsch | DePANITS | [German rules PDF](https://github.com/StefanDiddensGames/DePANITS/releases/download/v0.917b_de_en/DePANITS-rules-de.pdf) |
+| English | EnPANITS | [English rules PDF](https://github.com/StefanDiddensGames/DePANITS/releases/download/v0.917b_de_en/EnPANITS-rules-en.pdf) |
 
-You do not need to clone the repository to play. You can download the ready-to-use rules directly:
+The [first full release, v0.917b_de_en](https://github.com/StefanDiddensGames/DePANITS/releases/tag/v0.917b_de_en), includes both language versions. See the [Releases page](https://github.com/StefanDiddensGames/DePANITS/releases) for all available versions.
 
-- [Download the German rules as PDF](https://github.com/StefanDiddensGames/DePANITS/releases/download/v0.917b/DePANITS-rules-de_0_917b.pdf)
+## Printable components and source files
 
+The repository includes rules sources, printable game boards and role cards, and cover artwork for both language versions.
 
-## EnPANITS – English version
+| File | German | English |
+| --- | --- | --- |
+| Rules source (LaTeX) | [DePANITS](DePANITS-rules-de.tex) | [EnPANITS](EnPANITS-rules-en.tex) |
+| Game board and role cards (PDF) | [German components](board-and-cards.pdf) | [English components](board-and-cards-en.pdf) |
+| Editable component template (Word) | [German template](board-and-cards.docx) | [English template](board-and-cards-en.docx) |
 
-An English cover for DePANITS already exists under the working title **EnPANITS**.
+The English edition calls the break area the **Kitchenette**, the 100 card the **Whale card**, and the question mark card the **“I dunno” card**. The rulebook explains these names; you can use an ordinary Planning Poker deck.
 
-An English version of the game rules is planned as well. Before translating and publishing the rules, however, the German version will be further refined and optimized based on playtesting and feedback.
+## What you need to bring
 
-Once the German rules have reached a more stable state, the English rules will follow.
- 
- 
-## Not included
+- **Your own Planning Poker cards:** one set per player, containing 1, 2, 3, 5, 8, 13, 20, 40, 100, and ?, plus a Coffee Break card. The 100 may show a symbol instead. A token can replace a missing Coffee Break card.
+- **Optional ordinary playing cards:** use these as role cards if you prefer not to cut out the printable ones.
+- **Optional two ten-sided dice:** for the initial Velocity in the five-Sprint variant. The rules also provide alternatives without dice.
 
- - Scrum or Planning Poker cards — you’ll need your own, even for the print-and-play version. The set must support at least the number of people playing; for example, an 8-player game requires cards for at least 8 players.
- 
- 
-## Cover
+Planning Poker cards are not included in the print-and-play files.
 
-The cover artwork was created using generative AI.
- 
- 
+### Need Planning Poker cards?
+
+You can print your own using [Redbooth's Planning Poker cards](https://github.com/redbooth/Scrum-poker-cards). The project provides printable files and editable SVG artwork, with the card values needed for DePANITS / EnPANITS.
+
+Prepare one set per player. Use the **100 / Monster task** card as the Whale card, **? / Here be dragons** as the "I dunno" card, and **Brownie** as the Coffee Break card - a fitting snack for the Kitchenette. Leave out the infinity, Ping Pong, and Yak shaving cards.
+
+The card artwork is by **Redbooth** and is provided under **CC BY 3.0**, as described in its repository. It is a separate project with its own license.
+
+## Cover artwork
+
+Cover artwork is available for both DePANITS and EnPANITS. The cover artwork was created using generative AI.
+
 ## License
 
-DePANITS © 2026 Stefan Diddens
-ISNI: 0000000530832788
-ISNI record: https://mvb-online.de/marken-und-produkte/isni/isni-suchen/0000000530832788
+DePANITS / EnPANITS © 2026 Stefan Diddens
 
-DePANITS is licensed under a
-Creative Commons Attribution-ShareAlike 4.0 International License.
+ISNI: [0000 0005 3083 2788](https://mvb-online.de/marken-und-produkte/isni/isni-suchen/0000000530832788)
 
-You should have received a copy of the license along with this work.
-If not, see <https://creativecommons.org/licenses/by-sa/4.0/>.
+The game rules and materials are licensed under the **Creative Commons Attribution–ShareAlike 4.0 International License (CC BY-SA 4.0)**. You may share and adapt them under the terms of that license.
 
+See [LICENSE](LICENSE) or the [full license text](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Support
 
-The rules and materials in this repository may be used freely in accordance with the license above.
-
-If you enjoy DePANITS and would like to support my work on this game or other projects, you can do so via Buy Me a Coffee:
+If you enjoy the game and would like to support my work on this or other projects, you can buy me a coffee:
 
 [buymeacoffee.com/sdiddens.games](https://buymeacoffee.com/sdiddens.games)
 
 Support is entirely optional and has no effect on your rights under the license.
-
