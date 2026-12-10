@@ -45,8 +45,7 @@ The repository includes rules sources, printable game boards and role cards, and
 | File | German | English |
 | --- | --- | --- |
 | Rules source (LaTeX) | [DePANITS](DePANITS-rules-de.tex) | [EnPANITS](EnPANITS-rules-en.tex) |
-| Game board and role cards (PDF) | [German components](board-and-cards.pdf) | [English components](board-and-cards-en.pdf) |
-| Editable component template (Word) | [German template](board-and-cards.docx) | [English template](board-and-cards-en.docx) |
+| Game board and role cards (PDF) | [German components](board-and-cards-de.pdf) | [English components](board-and-cards-en.pdf) |
 
 The English edition calls the break area the **Kitchenette**, the 100 card the **Whale card**, and the question mark card the **“I dunno” card**. The rulebook explains these names; you can use an ordinary Planning Poker deck.
 
