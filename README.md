@@ -65,6 +65,10 @@ Prepare one set per player. Use the **100 / Monster task** card as the Whale car
 
 The card artwork is by **Redbooth** and is provided under **CC BY 3.0**, as described in its repository. It is a separate project with its own license.
 
+## BoardGameGeek
+
+EnPANITS is now listed on [BoardGameGeek](https://boardgamegeek.com/boardgame/485621/enpanits)! If you have played, we would love to hear your thoughts—leave a rating, share your experience, or join the discussion.
+
 ## Cover artwork
 
 Cover artwork is available for both DePANITS and EnPANITS. The cover artwork was created using generative AI.
